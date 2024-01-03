@@ -61,6 +61,7 @@ pkgctl_build_usage() {
 		    --inspect WHEN       Spawn an interactive shell to inspect the chroot (never, always, failure)
 		    -w, --worker SLOT    Name of the worker slot, useful for concurrent builds (disables automatic names)
 		    --nocheck            Do not run the check() function in the PKGBUILD
+		    --online             Allow network access during the build (default: offline)
 
 		INSTALL OPTIONS
 		    -I, --install-to-chroot FILE   Install a package to the working copy of the chroot
@@ -258,6 +259,10 @@ pkgctl_build() {
 				fi
 				MAKECHROOT_OPTIONS+=("-x" "${2}")
 				shift 2
+				;;
+			--online)
+				MAKECHROOT_OPTIONS+=("-o")
+				shift
 				;;
 			-r|--release)
 				# shellcheck source=src/lib/release.sh

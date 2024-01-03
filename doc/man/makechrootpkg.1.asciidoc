@@ -79,6 +79,9 @@ Options
 *-x* <when>::
 	Inspect chroot after build, possible modes are 'never' (default), 'always' or 'failure'
 
+*-o*::
+	Run makepkg with network access. By default the build runs without network access.
+
 See Also
 --------
 

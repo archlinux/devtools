@@ -35,6 +35,7 @@ _makechrootpkg_args=(
 	-T
 	-U
 	-x
+	-o
 )
 _makechrootpkg_args_d_opts() { _filedir -d; }
 _makechrootpkg_args_D_opts() { _filedir -d; }
@@ -175,6 +176,7 @@ _pkgctl_build_args=(
 	-c --clean
 	-w --worker
 	--inspect
+	--online
 	-I --install-to-chroot
 	-i --install-to-host
 

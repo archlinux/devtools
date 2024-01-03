@@ -48,6 +48,10 @@ Build Options
 	Spawn an interactive shell to inspect the chroot after building. Useful to ease the debugging of a package build. +
 	Possible values for 'WHEN' are `'never'`, `'always'` or `'failure'`
 
+*--online*::
+	Allow network access while building the package. By default prepare() and
+	build() run without network access; check() always runs with network access.
+
 *-w, --worker* 'SLOT'::
 	Name of the worker slot, useful for concurrent builds. By default the slot
 	is automatically assigned to the current tty pts number. In case the caller
