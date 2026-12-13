@@ -320,6 +320,11 @@ get_upstream_version() {
 		return 0
 	fi
 
+	if ! validate_pkgver "${upstream_version}"; then
+		printf "invalid upstream version: %q" "${upstream_version}"
+		return 1
+	fi
+
 	printf "%s" "${upstream_version}"
 	return 0
 }

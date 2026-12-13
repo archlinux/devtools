@@ -449,3 +449,9 @@ regex_escape() {
 	# shellcheck disable=SC2001,SC2016
 	sed 's/[\^.\[$()|*+?{\\]/\\&/g' <<<"$1"
 }
+
+# validate a given pkgver, stricter than makepkg as that allows everything
+# except colons, forward slashes, hyphens and whitespace.
+validate_pkgver() {
+	[[ $1 =~ ^[A-Za-z0-9][A-Za-z0-9._+~]*$ ]]
+}

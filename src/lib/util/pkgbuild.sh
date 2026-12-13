@@ -23,6 +23,10 @@ pkgbuild_set_pkgver() {
 	local new_pkgver=$1
 	local pkgver=${pkgver}
 
+	if ! validate_pkgver "${new_pkgver}"; then
+		die "invalid pkgver: %q" "${new_pkgver}"
+	fi
+
 	pkgver="$(regex_escape "${pkgver}")"
 
 	if [[ $(type -t pkgver) == function ]]; then
